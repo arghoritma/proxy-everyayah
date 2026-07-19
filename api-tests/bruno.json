@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "name": "EveryAyah Proxy",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"], 
+  "items": [
+    { "name": "Health", "request": "health.bru" },
+    { "name": "Recitations", "request": "recitations.bru" },
+    { "name": "Audio", "request": "audio.bru" },
+    { "name": "Image JPG", "request": "image-jpg.bru" },
+    { "name": "Image PNG", "request": "image-png.bru" },
+    { "name": "Errors", "request": "errors.bru" }
+  ]
+}
