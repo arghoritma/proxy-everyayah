@@ -29,13 +29,20 @@ async function fetchAndCache(
   localPath: string,
   url: string,
 ): Promise<void> {
-  const res = await axios.get(url, { responseType: 'stream' })
+  console.log(`[FETCH] ${url}`)
+  const res = await axios.get(url, {
+    responseType: 'stream',
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    },
+  })
   const writer = fs.createWriteStream(localPath)
   res.data.pipe(writer)
   await new Promise<void>((resolve, reject) => {
     writer.on('finish', resolve)
     writer.on('error', reject)
   })
+  console.log(`[CACHE_WRITE] ${localPath}`)
 }
 
 async function serveFile(
@@ -104,6 +111,7 @@ async function handleAudio(
     return
   }
 
+  console.log(`[CACHE_HIT] ${localPath}`)
   await serveFile(response, localPath)
 }
 
@@ -140,6 +148,7 @@ async function handleImage(
     return
   }
 
+  console.log(`[CACHE_HIT] ${localPath}`)
   await serveFile(response, localPath)
 }
 
